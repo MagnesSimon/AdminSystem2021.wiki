@@ -6,9 +6,15 @@ Assurer un l'accès des différents postes de la société aux services internes
 
 ### Solutions possibles
 * PowerDNS
-* CoreDNS
+* Unbound
 * Bind9
 
 ### Comparatif
 
 ### Choix de la solution
+Nous avons choisi de travailler avec Bind9 pour les raison suivante:
+
+* Etant encore considéré comme l'un des meilleurs logiciels de serveur DNS avec une grande communautés, nous avons accès à de nombreux documents pour nous aider à la configuration.
+* BIND, contrairement à beaucoup d'autres logiciels qui sépare les deux services, peut être utilisé à la fois comme serveur de noms faisant autorité et comme serveur de noms récursif.
+* Il possède aussi différentes fonctionnalités avancées comme les transferts IPv6, DNSSEC, TIG,... .
+* BIND est disponible sur toutes les plates-formes.
