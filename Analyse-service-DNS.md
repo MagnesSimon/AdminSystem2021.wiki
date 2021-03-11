@@ -10,6 +10,10 @@ Assurer un l'accès des différents postes de la société aux services internes
 * Bind9
 
 ### Comparatif
+* Plusieurs plates-formes: BIND, Unbound
+* Serveur de noms faisant autorité et récursif: BIND
+* Ligne de commandes: PowerDNS, Unbound, BIND
+* Autres Interfaces: Unbound, BIND
 
 ### Choix de la solution
 Nous avons choisi de travailler avec Bind9 pour les raison suivante:
