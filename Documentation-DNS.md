@@ -23,7 +23,7 @@ Les fichiers de configuration du service DNS se situe dans le [répertoire /etc]
 Il faut définir un [Dockerfile ](https://github.com/MagnesSimon/AdminSystem2021/blob/main/dns/Dockerfile) dans lequel on installe un serveur DNS bind9 et on ajoute nos fichiers de configuration.
 
 Pour construire le container:<br>
-`Docker build -t nomImage:latest ./Chemin/Dockerfile/` ou `Docker build -t nomImage:latest https://url/du/docker/surDockerHub`
+`docker build -t nomImage:latest ./Chemin/Dockerfile/` ou `Docker build -t nomImage:latest https://url/du/docker/surDockerHub`
 
 Pour lancer le container: <br>
 `Docker run -idt --name nomContainer --net=host nomImage:latest`
