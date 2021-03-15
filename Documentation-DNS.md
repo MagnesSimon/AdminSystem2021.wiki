@@ -26,10 +26,10 @@ Pour construire le container:<br>
 `docker build -t nomImage:latest ./Chemin/Dockerfile/` ou `Docker build -t nomImage:latest https://url/du/docker/surDockerHub`
 
 Pour lancer le container: <br>
-`Docker run -idt --name nomContainer --net=host nomImage:latest`
+`docker run -idt --name nomContainer --net=host nomImage:latest`
 
 Pour arrêter le container:<br>
-`Docker stop nomContainer`
+`docker stop nomContainer`
 
 Pour supprimer le container: <br>
 `docker container rm nomContainer`
@@ -37,14 +37,14 @@ Pour supprimer le container: <br>
 ### Procédure pour modifier les configurations DNS
 
 Il faut d'abord arrêter le container Docker et le supprimer. <br>
-`Docker stop nomContainer` <br>
+`docker stop nomContainer` <br>
 `docker container rm nomContainer`
 
 On modifie ensuite les configurations voulues dans les fichiers de configuration. <br>
 Il faut reconstruire l'image. <br>
-`Docker build -t nomImage:latest ./Chemin/Dockerfile/`
+`docker build -t nomImage:latest ./Chemin/Dockerfile/`
 
 Et ensuite lancer un container.
-`Docker run -idt --name nomContainer --net=host nomImage:latest`
+`docker run -idt --name nomContainer --net=host nomImage:latest`
 
 ***
