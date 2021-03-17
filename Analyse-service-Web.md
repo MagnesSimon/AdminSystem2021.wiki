@@ -1,7 +1,6 @@
 ## Besoins Techniques
 L'entreprise à besoin de serveur web permettant l'hébergement des trois sites internet pré-existant. Nous avons:
 - Un site vitrine public static présentant les produits (HTML/CSS).
-- Un outils ERP Web en dynamique qui sera uniquement accessible sur le réseau interne de l'entreprise (PHP/MySQL).
 - Un site de vente en ligne et dynamique qui sera réservé aux revendeurs (PHP/MySQL).
 ## Identification et comparaison des solutions
 ### Solutions possibles
