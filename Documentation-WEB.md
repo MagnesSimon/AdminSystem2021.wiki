@@ -19,7 +19,7 @@
 Il faut d'abord définir le Dockerfile dans le quel on va installer un serveur WEB sous Apache, on y ajoutera nos fichiers de configuration par la suite.
 
 Pour construire le container:<br>
-`docker build -t nomImage:latest ./Chemin/Dockerfile/` ou `Docker build -t nomImage:latest https://url/du/docker/surDockerHub`
+`docker build -t nomImage:latest ./Chemin/Dockerfile/` 
 
 Pour lancer le container: <br>
 `docker run -t -d --name nomContainer --net=host nomImage:latest`
