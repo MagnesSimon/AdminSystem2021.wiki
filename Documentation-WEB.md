@@ -1,4 +1,4 @@
-# Organisation des configuration
+# Organisation des configurations
 
 * Composé d'un dossier "www" comportant trois sous-dossiers, b2b, intranet et public qui sont eux composés des configuration html pour l'affichage de page dans un navigateur web.
 
