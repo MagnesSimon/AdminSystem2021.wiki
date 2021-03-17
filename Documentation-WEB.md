@@ -12,10 +12,11 @@
 
 * Le fichier www.l1-5.ephec-ti.be.conf contient la configuration pour le site web vitrine.
 
-* Ces quatre fichiers de configurations contiennent 
-*  **ServerName** indiquant l'hôte utilisé pour la configuration 
-* **ServerAdmin** qui est une adresse mail utilisé pour pouvoir être affiché sur certains messages d'erreur 
-* **DocumentRoot** qui indique la racine du site web, l'emplacement se trouvent nos fichiers.
+> * Ces quatre fichiers de configurations contiennent 
+> * **ServerName** indiquant l'hôte utilisé pour la configuration 
+> * **ServerAdmin** qui est une adresse mail utilisé pour pouvoir être affiché sur certains messages d'erreur 
+> * **DocumentRoot** qui indique la racine du site web, l'emplacement se trouvent nos fichiers.
+
 ***
 
 # Maintenance
