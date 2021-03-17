@@ -1,6 +1,6 @@
 # Organisation des configuration
 
-* Composé d'un dossier "www" comportant trois sous-dossiers, b2b, interne et public qui sont eux composés des configuration html pour l'affichage de page dans un navigateur web.
+* Composé d'un dossier "www" comportant trois sous-dossiers, b2b, intranet et public qui sont eux composés des configuration html pour l'affichage de page dans un navigateur web.
 
 * Le fichier b2b.l1-5.ephec-ti.be.conf contient la configuration pour le site web _"b2b"_.
 
