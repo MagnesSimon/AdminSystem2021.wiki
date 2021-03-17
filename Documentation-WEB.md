@@ -42,7 +42,7 @@ Il faut reconstruire l'image. <br>
 `docker build -t nomImage:latest ./Chemin/Dockerfile/`
 
 Et ensuite lancer un container.
-`docker run -idt --name nomContainer --net=host nomImage:latest`
+`docker run -t -d --name nomContainer --net=host nomImage:latest`
 
 ***
 
