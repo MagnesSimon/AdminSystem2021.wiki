@@ -2,6 +2,8 @@
 L'entreprise à besoin de serveur web permettant l'hébergement des trois sites internet pré-existant. Nous avons:
 - Un site vitrine public static présentant les produits (HTML/CSS).
 - Un site de vente en ligne et dynamique qui sera réservé aux revendeurs (PHP/MySQL).
+
+Ils auront aussi besoin d'un serveur contenant la base de données qui devra être mise en place avec MySQL à la demande du client.
 ## Identification et comparaison des solutions
 ### Solutions possibles
 * Nginx
