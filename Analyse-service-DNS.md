@@ -11,10 +11,9 @@ Assurer un l'accès des différents postes de la société aux services internes
 
 ### Comparatif 
 * Les trois logiciels sont opensource et gratuit
-* Plusieurs plates-formes: BIND, Unbound
-* Serveur de noms faisant autorité et récursif: BIND
-* Ligne de commandes: PowerDNS, Unbound, BIND
-* Autres Interfaces: Unbound, BIND
+* **Plates-formes**: BIND est prévu à l'origine pour toutes les plates-formes UNIX. Au fil du temps et après de nombreuses mise à jours, il est maintenant aussi utilisable sur toutes les plates-formes. Unbound lui aussi était prévu pour UNIX mais a évoluer pour être utilisable sur Windows. Seul PowerDNS n'est toujours qu'utilisable sur UNIX.
+* **Serveur récursif et/ faisant autorité**: Sur ce point, Unbound est désavantagé. Il est le seule des trois à ne faire que serveurs récursif la ou les autres font aussi autorité. Sur les deux derniers, il y a un léger avantage pour BIND qui propose dès le début les deux types alors que PowerDNS lui les proposes aussi mais en deux version séparés.
+* **Interface d'utilisation**: Les trois technologies sont faites pour travailler en ligne de commande. Cependant, BIND possède aussi une interface web pour facilité la gestion du serveur. Unbound aussi propose une autre interface. Ce qui fait que PowerDNS est le seul obligeant l'utilisateur à maitriser l'interface en ligne de commande pour être utilisé.
 
 ### Choix de la solution
 Nous avons choisi de travailler avec Bind9 pour les raison suivante:
