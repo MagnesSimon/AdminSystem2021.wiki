@@ -2,7 +2,7 @@
 
 * Composé d'un dossier "www" comportant trois sous-dossiers, b2b, intranet et public qui sont eux composés des configuration html pour l'affichage de page dans un navigateur web.
 
-* Le fichier b2b.l1-5.ephec-ti.be.conf contient la configuration pour le site web _"b2b"_.
+* Le fichier b2b.l1-5.ephec-ti.be.conf contient la configuration pour le site web _"b2b"_. Contient ServerName indiquant l'hôte utilisé pour la configuration, ServerAdmin qui est une adresse mail utilisé pour pouvoir être affiché sur certains messages d'erreur, DocumentRoot qui est la racine du site web, là où se trouvent nos fichiers.
 
 * Le fichier default.conf contient la configuration principale de notre serveur web.
 
