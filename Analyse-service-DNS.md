@@ -6,8 +6,8 @@ Assurer un l'accès des différents postes de la société aux services internes
 
 ### Solutions possibles
 * PowerDNS
-* Unbound
-* Bind9
+* **Unbound**: résolveur DNS récursif, Unbound a été développé par "NLnet Labs, VeriSign Inc., Nominet et Kire" et est apparu en 2007. Il est distribuer sous licence BSD
+* **Bind**: Selon Wikipédia, bind est apparu en 1984 et est actuellement développé par l'internet Systems Consortium. Il est le serveur DNS le plus utilisé sur internet (79% des serveurs en 2008).
 
 ### Comparatif 
 * Les trois logiciels sont opensource et gratuit
