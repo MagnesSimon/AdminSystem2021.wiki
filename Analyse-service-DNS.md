@@ -1,11 +1,11 @@
 ## Besoin Technique
 
-Assurer un l'accès des différents postes de la société aux services internes et externes. Il y a également un besoin de résoudre les noms de domaines en adresses ip compréhensible par la machine.
+L'entreprise a besoin d'assurer l'accès des différents postes de la société aux services internes et externes. Il faudra donc veiller à la mise en place d'un SOA interne et externe pour assurer la résolution des noms de domaines en adresses ip compréhensible par la machine.
 
 ## Identification et comparaison des solutions possibles
 
 ### Solutions possibles
-* PowerDNS
+* **PowerDNS**:
 * **Unbound**: résolveur DNS récursif, Unbound a été développé par "NLnet Labs, VeriSign Inc., Nominet et Kire" et est apparu en 2007. Il est distribuer sous licence BSD
 * **Bind**: Selon Wikipédia, bind est apparu en 1984 et est actuellement développé par l'internet Systems Consortium. Il est le serveur DNS le plus utilisé sur internet (79% des serveurs en 2008).
 
