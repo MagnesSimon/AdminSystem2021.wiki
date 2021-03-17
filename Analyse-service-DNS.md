@@ -9,7 +9,8 @@ Assurer un l'accès des différents postes de la société aux services internes
 * Unbound
 * Bind9
 
-### Comparatif
+### Comparatif 
+* Les trois logiciels sont opensource et gratuit
 * Plusieurs plates-formes: BIND, Unbound
 * Serveur de noms faisant autorité et récursif: BIND
 * Ligne de commandes: PowerDNS, Unbound, BIND
