@@ -22,3 +22,7 @@ Nous avons choisi de travailler avec Bind9 pour les raison suivante:
 * BIND, contrairement à beaucoup d'autres logiciels qui sépare les deux services, peut être utilisé à la fois comme serveur de noms faisant autorité et comme serveur de noms récursif.
 * Il possède aussi différentes fonctionnalités avancées comme les transferts IPv6, DNSSEC, TIG,... .
 * BIND est disponible sur toutes les plates-formes.
+
+## Source
+* https://wiki.debian.org/fr/Bind9
+* https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
