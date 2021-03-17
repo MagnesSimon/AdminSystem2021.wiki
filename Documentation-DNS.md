@@ -1,4 +1,4 @@
-# Organisation des configuration
+# Organisation des configurations
 
 Les fichiers de configuration du service DNS se situe dans le [répertoire /etc](https://github.com/MagnesSimon/AdminSystem2021/tree/main/dns/etc)
 
