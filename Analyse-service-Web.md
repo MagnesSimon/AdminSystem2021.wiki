@@ -8,7 +8,7 @@ L'entreprise à besoin de serveur web permettant l'hébergement des trois sites 
 * Apache
 
 ### Comparatif
-* **Architecture**: Nginx possède une architecture plus légère qu'Apache. 
+* **Architecture**: Apache possède une structure basé sur une approche multithread. Pour chaque requête, apache créé un nouveau thread ce qui peut amener à une consommation conséquente de ressources, cela pouvant mener à des ralentissements ou encore des bugs. Nginx possède une architecture plus légère et rapide parce qu'il se base sur le principe d'évènement, ce qui veut dire  qui traitera plusieurs requêtes dans un seul thread.
 * **Contenu statique**: Les deux peuvent traiter le contenu statique mais Nginx est préféré dans ce genre de cas pour sa rapidité.
 * **Contenu dynamique**: Apache peut gérer de base, le contenu dynamique ce qui n'est pas le cas de Nginx.
 * **Le support du système d'exploitation**: Apache est préférable car tourne sur plus d'OS que Nginx et de façon plus stable. 
