@@ -16,5 +16,5 @@ J'ai l'intention de passer les quizz qui seront proposé et donc d'ajouter du te
 * Pour le projet:
 Je compte consacrer la journée du lundi pour le travail en groupe et avancé sur le projet sur mes parties personnelles du projet.
 
-*Pour la théorie:
-Passer les quizz qui se trouvent sur moodle le jeudi soir ou durant le week-end. 
+* Pour la théorie:
+Passer les quizz qui se trouvent sur Moodle le jeudi soir ou durant le week-end. 
