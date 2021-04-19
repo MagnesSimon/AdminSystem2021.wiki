@@ -11,3 +11,10 @@ J'ai l'intention de travailler au minimum une journée complète par semaine. Pr
 
 * Pour la théorie:
 J'ai l'intention de passer les quizz qui seront proposé et donc d'ajouter du temps d'étude le jeudi avant le cours théorique.
+
+## François Temmerman
+* Pour le projet:
+Je compte consacrer la journée du lundi pour le travail en groupe et avancé sur le projet sur mes parties personnelles du projet.
+
+*Pour la théorie:
+Passer les quizz qui se trouvent sur moodle le jeudi soir ou durant le week-end. 
