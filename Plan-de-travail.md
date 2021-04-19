@@ -4,3 +4,10 @@ Je travaille ce projet au minimum la journée du lundi entière. Le matin, je su
 
 * Pour la théorie:
 J'assiste au cours théorique du jeudi. Je compte participer aux quizz.
+
+## Thomas Namurois
+* Pour le projet:
+J'ai l'intention de travailler au minimum une journée complète par semaine. Principalement le lundi afin de pouvoir travailler en groupe. En cas de déplacement de la journée ou d'ajout de temps accordé à ce projet, je travaillerais sur un discord privé afin d'être joignable par tous et à tout moment.
+
+* Pour la théorie:
+J'ai l'intention de passer les quizz qui seront proposé et donc d'ajouter du temps d'étude le jeudi avant le cours théorique.
