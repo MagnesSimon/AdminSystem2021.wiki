@@ -20,6 +20,15 @@ Pour implémenter le service mail de l'entreprise, nous devons
 
 * **Dovecot :** Dovecot est un serveur IMAP et POP3 pour les systèmes d'exploitation Unix et dérivés, conçu avec comme premier but la sécurité. Son service IMAP est le plus utilisé dans le monde. Il est simple d'utilisation et rapide à configurer.
 
+## Comparatif
+
+| Solution | Gratuit | OS | Protocole | Avantages | inconvénient | 
+|---|---|---|---|---|---|
+| Postfix| Oui | Linux <br> MacOS | SMTP |  serveur de messagerie orienté sécurité <br> Bonne documentation <br> configuration simple | Personnalisation difficile |
+| Sendmail | Oui | Linux | SMTP | Configuration simple <br> flexible | Faiblement sécurisé |
+| Exim | Oui | Linux <br> MacOS <br> Windows | SMTP <br> IMAP <br> POP3 | hautement configurable <br> Performant| Faible documentation <br> Plus difficile à mettre en place |
+| Dovecot| Oui | Linux <br> MacOS | IMAP <br> POP3| Utilisé en complément de Postfix <br> Axé sur la sécurité|  |
+
 ## Choix technologique
 Nous avons choisit d'utiliser Postfix car il permet une forte sécurisation. Grâce à la grande communauté présente et active sur internet, Postix offre une large documentation, ce qui nous aidera lors de l'implémentation.<br>
 Postfix ne s'occupant que du protocole SMTP, il nous faut également un service pour s'occuper des protocoles IMAP et POP.<br>
