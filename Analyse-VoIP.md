@@ -19,6 +19,13 @@ L'entreprise Woodytoys a besoin d'un service de téléphone "voice over ip". Pou
 
 * **3CX :** 3CX est un PBX IP ("Internet Protocol private branch exchange") à norme ouvertes basé sur un logiciel qui offre des communications unifiées complètes et prêtes à l'emploi.
 
+## Comparatif
+| Solution | Gratuit | OS | Open source | Avantages | inconvénient | 
+|---|---|---|---|---|---|
+| Asterisk | Oui | Linux | Oui | Accès à distance <br> Appel vidéo et audio <br> Messages vocaux <br> Bonne documentation <br> Compatible avec beacoups de devices | Evolutivité faible |
+| Elastix | Non | Linux  | Non | Appels audio et vidéo <br> Appels de groupe <br> Messages vocaux <br> Intégration outlook et Microsoft 365 <br> installation et intégration facile | plutôt cher |
+| 3cx | Non | Linux & MacOS <br> android & IOS | Non | Facile à installer <br> Adrministration simple <br> intégration du cloud | |
+
 ## Choix technologique
 Nous avons décidé d'implémenter la VoIP grâce à Asterisk qui est le serveur de téléphonie sur IP le plus répandu et utilisé. Il nous permet de mettre en place un serveur VoIP comprenant un réseau à distance et en interne. Il permet de stocker les messages vocaux et permet les appels vocaux et vidéo.<br>
 La large documentation disponible nous permettra de mettre en place ce service correctement. Asterisk est gratuit, open source et encore régulièrement mis à jour. Il est compatible avec de nombreux système d'exploitation.
@@ -29,3 +36,4 @@ La large documentation disponible nous permettra de mettre en place ce service c
 * https://fr.wikipedia.org/wiki/Elastix
 * https://www.elastix.org/
 * https://www.3cx.fr/
+* https://choisirpro.com/standard-telephonique/elastix
