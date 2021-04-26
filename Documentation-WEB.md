@@ -37,7 +37,7 @@ Pour arrêter le container:<br>
 Pour supprimer le container: <br>
 `docker container rm nomContainer`
 
-### Procédure pour modifier les configurations DNS
+### Procédure pour modifier les configurations WEB
 
 Il faut d'abord arrêter le container Docker et le supprimer. <br>
 `docker stop nomContainer` <br>
