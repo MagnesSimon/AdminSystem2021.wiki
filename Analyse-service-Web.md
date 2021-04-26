@@ -20,6 +20,7 @@ Ils auront aussi besoin d'un serveur contenant la base de données qui devra êt
 ### Choix de la solution
 Nous avons choisi de travailler avec Apache. Il est vrai que Nginx est plus performant au niveau du fonctionnement mais est moins polyvalent que ce soit dans sa mise en place ou dans sa configuration. De plus Apache est connu pour sa facilité d'utilisation et a l'avantage d'exister depuis plus longtemps ce qui nous permet d'avoir une grande quantité de ressources pour nous aider dans la mise en place de ce service web.    
 
+
 ## Source 
 
 * https://hackr.io/blog/nginx-vs-apache
