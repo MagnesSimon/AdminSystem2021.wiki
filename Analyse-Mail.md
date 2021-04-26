@@ -35,11 +35,13 @@ Postfix ne s'occupant que du protocole SMTP, il nous faut également un service 
 Pour ceux-ci nous avons choisit de travailler avec Dovecot car il complète bien le service Postif. Très populaire, sa sécurité comprend plusieurs protocoles dont SSL.
 
 ## Eléments de configuration
-* [x] Créer le Dockerfile
-* [x] Installer les différents services nécessaire dans le Dockerfile (Postfix, dovecot, fail2ban)
-* [x] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
-* [x] Copier les fichier de configuration dans le container docker.
-* [x] Lancer le container docker.
+* [ ] Créer le Dockerfile
+* [ ] Installer les différents services nécessaire dans le Dockerfile (Postfix, dovecot, fail2ban)
+* [ ] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [ ] Copier les fichier de configuration dans le container docker.
+* [ ] Créer l'adresse 'contact@wtX.ephec.be'et rediriger les mails depuis contact@woodytoys.be vers b2b@woodytoys.be
+* [x] Ajouter le ressource record MX dans le SOA
+* [ ] Lancer le container docker.
 
 ## Sources:
 * https://fr.wikipedia.org/wiki/Postfix
