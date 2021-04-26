@@ -36,5 +36,5 @@
 
 ### Autre
 * [Génération clé SSH](https://github.com/MagnesSimon/AdminSystem2021/wiki/G%C3%A9n%C3%A9ration-cl%C3%A9-SSH)
-* [Schéma WoodyToys](https://github.com/MagnesSimon/AdminSystem2021/wiki/Schema-WoodyToys)
+* [Schéma réseau WoodyToys](https://github.com/MagnesSimon/AdminSystem2021/wiki/Schema-WoodyToys)
 * [Plan de travail](https://github.com/MagnesSimon/AdminSystem2021/wiki/Plan-de-travail)
