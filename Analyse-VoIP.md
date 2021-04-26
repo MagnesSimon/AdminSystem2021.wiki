@@ -1,5 +1,6 @@
 ## Besoin techniques
 L'entreprise Woodytoys a besoin d'un service de téléphone "voice over ip". Pour installer ce service VoIP il nous faut: 
+* installer un serveur VoIP Asterisk et des postes clients.
 * Réaliser un plan d'adressage.
 * Les clients doivent pouvoir appeler le secrétariat depuis internet.
 * Les employés doivent pouvoir communiquer entre eux à l'intérieur et à l'extérieur de la société.
