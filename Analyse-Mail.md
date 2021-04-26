@@ -34,6 +34,12 @@ Nous avons choisit d'utiliser Postfix car il permet une forte sécurisation. Gr�
 Postfix ne s'occupant que du protocole SMTP, il nous faut également un service pour s'occuper des protocoles IMAP et POP.<br>
 Pour ceux-ci nous avons choisit de travailler avec Dovecot car il complète bien le service Postif. Très populaire, sa sécurité comprend plusieurs protocoles dont SSL.
 
+## Eléments de configuration
+* [x] Créer le Dockerfile
+* [x] Installer les différents services nécessaire dans le Dockerfile (Postfix, dovecot, fail2ban)
+* [x] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [x] Copier les fichier de configuration dans le container docker.
+* [x] Lancer le container docker.
 
 ## Sources:
 * https://fr.wikipedia.org/wiki/Postfix
