@@ -4,9 +4,11 @@ L'entreprise Woodytoys a besoin d'un service de téléphone "voice over ip". Pou
 * Les clients doivent pouvoir appeler le secrétariat depuis internet.
 * Les employés doivent pouvoir communiquer entre eux à l'intérieur et à l'extérieur de la société.
 * Chaque employé doit avoir une boîte vocale.
+* L'entreprise doit être accessible en VoIP depuis internet
+
 
 ## Répartition des appareils
-* Un poste de téléphonie IP se trouve dans l'atelier et un dans le hangar. Ceux-ci permettent de joindre les services internes.
+* **Ouvrier:** Un poste de téléphonie IP se trouve dans l'atelier et un dans le hangar. Ceux-ci permettent de joindre les services internes.
 * La secrétaire dispose d'un ordinateur équipé d'un softphone et peux joindre des numéros internes et externes à la société.
 * Les comptable sont répartis dans deux bureaux mais ne possède qu'un seul numéro. Ils peuvent joindre des numéros internes et externes à la société.
 * Les postes commerciaux possède un téléphone fixe à leurs bureaux permettant de joindre tout les numéros internes à l'exception de la direction. Ils possède également un téléphone portable utilisé lors des déplacements professionnels et permettant de joindre n'importe quel numéro interne ou externe à l'exception de la direction.
@@ -29,6 +31,28 @@ L'entreprise Woodytoys a besoin d'un service de téléphone "voice over ip". Pou
 ## Choix technologique
 Nous avons décidé d'implémenter la VoIP grâce à Asterisk qui est le serveur de téléphonie sur IP le plus répandu et utilisé. Il nous permet de mettre en place un serveur VoIP comprenant un réseau à distance et en interne. Il permet de stocker les messages vocaux et permet les appels vocaux et vidéo.<br>
 La large documentation disponible nous permettra de mettre en place ce service correctement. Asterisk est gratuit, open source et encore régulièrement mis à jour. Il est compatible avec de nombreux système d'exploitation.
+
+## Eléments de configuration
+* [ ] Créer le Dockerfile
+* [ ] Installer les différents services nécessaire dans le Dockerfile (Asterisk)
+* [ ] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [ ] Copier les fichier de configuration dans le container docker.
+* [ ] Lancer le container docker.
+
+## Plan d'adressage
+| Département| Numéro| 
+|---|---| 
+|Direction|100|
+|Secretriat|200|
+|Service comptable|300|
+|Bureau comptable 1|301|
+|Bureau comptable 2|302|
+|Service commercial|400|
+|Smartphone du commercial|401|
+|Atelier|500|
+|Hangar|600|
+
+
 
 ## Sources
 * https://doc.ubuntu-fr.org/asterisk
