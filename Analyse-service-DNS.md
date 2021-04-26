@@ -24,6 +24,19 @@ Nous avons choisi de travailler avec Bind9 pour les raisons suivantes;
 * Il possède aussi différentes fonctionnalités avancées comme les transferts IPv6, DNSSEC, TIG,... .
 * Grâce aux nombreuses évolutions, BIND est utilisables sur de nombreuses plates-formes.
 
+## Eléments de configuration
+* [x] Créer le Dockerfile
+* [x] Installer les différents services nécessaire dans le Dockerfile (Bind9, dnsutils, bind9utils, bind9-doc)
+* [x] Activation de l'ipv4 grâce à la commande 'sed'
+* [x] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [x] Copier les fichier de configuration dans le container docker.
+* [x] Activer le Glue Record grâce au nom de domaine, au nsRecord et à l'adresse ip
+* [x] Lancer le container docker.
+
+## Schéma réseau
+![](https://github.com/MagnesSimon/AdminSystem2021/blob/main/Sch%C3%A9ma/Sch%C3%A9ma.JPG)
+
+
 ## Source
 * https://wiki.debian.org/fr/Bind9
 * https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
