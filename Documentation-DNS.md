@@ -46,5 +46,6 @@ Il faut reconstruire l'image. <br>
 
 Et ensuite lancer un container.
 `docker run -idt --name nomContainer --net=host nomImage:latest`
+`sudo docker run -idt --name dnsint -p 5353:5353 srvdnsint:latest`
 
 ***
