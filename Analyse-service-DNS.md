@@ -25,12 +25,31 @@ Nous avons choisi de travailler avec Bind9 pour les raisons suivantes;
 * Grâce aux nombreuses évolutions, BIND est utilisables sur de nombreuses plates-formes.
 
 ## Eléments de configuration
+### Pour le SOA externe
 * [x] Créer le Dockerfile
 * [x] Installer les différents services nécessaire dans le Dockerfile (Bind9, dnsutils, bind9utils, bind9-doc)
 * [x] Activation de l'ipv4 grâce à la commande 'sed'
 * [x] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [x] Création d'un fichier de zone pour le domaine "l1-5.ephec-ti.be"
+* [x] Ajout des ressources record pour le ns, web (www,b2b), mail, et VoIP.
+* [x] Rendre le NS joignable sur le port 53 TCP et UDP.
+* [x] Faire répondre le NS aux requêtes DNS de la zone l1-5.ephec-ti.be. mais pas d'autres zones
+* [x] Configurer la délégation pour le SOA externe.
 * [x] Copier les fichier de configuration dans le container docker.
 * [x] Activer le Glue Record grâce au nom de domaine, au nsRecord et à l'adresse ip
+* [x] Lancer le container docker.
+### Pour le SOA interne
+* [x] Créer le Dockerfile
+* [x] Installer les différents services nécessaire dans le Dockerfile (Bind9, dnsutils, bind9utils, bind9-doc)
+* [x] Activation de l'ipv4 grâce à la commande 'sed'
+* [x] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [x] Création d'un fichier de zone pour le domaine "woodytoys.local"
+* [x] Ajout des ressources record pour le ns, web (intranet)
+* [x] Rendre le NS joignable sur le port 53 TCP et UDP.
+* [x] Faire répondre le NS aux requêtes DNS interne du réseau.
+* [x] Ne pas répondre aux requêtes venant de l'extérieur du réseau
+* [x] Pas de délégation pour le SOA interne
+* [x] Copier les fichier de configuration dans le container docker.
 * [x] Lancer le container docker.
 
 ## Schéma réseau
