@@ -21,10 +21,15 @@ Ils auront aussi besoin d'un serveur contenant la base de données qui devra êt
 Nous avons choisi de travailler avec Apache. Il est vrai que Nginx est plus performant au niveau du fonctionnement mais est moins polyvalent que ce soit dans sa mise en place ou dans sa configuration. De plus Apache est connu pour sa facilité d'utilisation et a l'avantage d'exister depuis plus longtemps ce qui nous permet d'avoir une grande quantité de ressources pour nous aider dans la mise en place de ce service web.    
 
 ## Eléments de configuration
-* [x]  Créer un Dockerfile dans le répertoire web
+* [x] Créer un Dockerfile dans le répertoire web
 * [x] Installer les différents service avec le Dockerfile (apache2, php, php-mysql)
 * [x] Créer les fichers de configurations, les éditer pour que la configuration convienne aux besoins
-* [x] Copier les fichiers de configuration dans le container docker.
+* [x] Créer une page HTML pour le www et intranet, Créer une page php pour le b2b.
+* [x] Connecter la page php à la base de données avec l'ip du container base de données, le user, mot de pase et nom de la base de données.
+* [x] Configurer le "virtualhost" sur le port 80 avec le serveur name et le "documentRoot" de la page HTML ou php.
+* [x] Ajouter ces fichier de configuration dans le répertoire "site-available"
+* [x] faire le lien entre "site-available" et "site enable"
+* [x] Arriver sur la page "www" par défaut si on ne présice pas "b2b" ou "www".
 * [x] Lancer le container docker
 
 ## Source 
