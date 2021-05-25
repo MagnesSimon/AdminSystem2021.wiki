@@ -37,16 +37,26 @@ Pour arrêter le container:<br>
 Pour supprimer le container: <br>
 `docker container rm nomContainer`
 
-### Procédure pour modifier les configurations WEB
+### Procédure pour ajouter, supprimer ou modifier les configurations WEB
+1. Ajouter, supprimer ou modifier une page HTML ou PHP dans le dossier /config/www
+2. Ajouter, supprimer ou modifier un fichier de configuration de type: `b2c.l1-5.ephec-ti.be.conf`. <br>
+Dans ce fichier, on précise le `serverAdmin`, `serverName` et `documentRoot` qui indique le chemin vers la page HTML ou PHP.
+3. Dans Docker, copier ces fichiers de configuration aux endroits approprié, site-available pour les fichier.conf et /www pour les pages web.
 
-Il faut d'abord arrêter le container Docker et le supprimer. <br>
-`docker stop nomContainer` <br>
-`docker container rm nomContainer`
+## Mise à jour des services
+* service apache2 stop
+* apt update
+* apt-get upgrade apache2
+* service apache2 start
 
-On modifie ensuite les configurations voulues dans les fichiers de configuration. <br>
-Il faut reconstruire l'image. <br>
-`docker build -t nomImage:latest ./Chemin/Dockerfile/`
+## Troubleshooting
+* La commande `sudo docker logs nomContainer` permet d'afficher les logs au lancement du container.
+* le fichier `/var/log/apache2/access.log` contient les logs d'apache2
 
-Et ensuite lancer un container.
-`docker run -t -d --name nomContainer --net=host nomImage:latest`
+## Erreur Fréquentes
+* Fautes de frappes ou d'inattention.
+* Mauvais chemin vers la page HTML ou PHP (documentRoot dans le fichier.conf)
+* oubli de la commande `RUN ln -s /etc/apache2/sites-available/l1-5.ephec-ti.be.conf /etc/apache2/sites-enabled`
+* 
+
 
