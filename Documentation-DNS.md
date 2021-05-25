@@ -49,3 +49,45 @@ Et ensuite lancer un container.
 `sudo docker run -idt --name dnsint -p 5353:5353 srvdnsint:latest`
 
 ***
+
+## Ajout, suppression, modification
+1. Pour un serveur.<br>
+Dans le fichier de zone db.l1-5.ephec-ti.be, ajouter, supprimer, modifier une ligne selon ce modèle:<br>
+      [NOM SERVEUR]   IN   [Type de RR]    [IP]     <br>
+        ex: `www     IN     A    51.210.44.117`
+
+2. Pour une zone. <br>
+Dans le fichier named.conf.local, ajouter, supprimer ou modifier une zone selon ce modèle: <br>
+zone "nom.de.la.zone" {<br>
+        type "type";<br>
+        file "chemin/fichier/de/zone; <br>
+}
+
+## Mise à jour
+`service bind stop` <br>
+`apt update` <br>
+`apt-get upgrade bind`<br>
+`service bind start`<br>
+
+## Troubleshooting
+### Test
+Afin de vérifier et tester la configuration, on peux effectuer la commande: <br>
+`dig@172.17.0.1 www.tl1-5.ephec-ti.be`<br>
+
+Si la réponse à cette commande contient au moins les informations suivantes, la configuration est correcte:
+* ANSWER SECTION qui contient le bon nom de domaine
+* AUTHORITY SECTION qui donne le NS que l'on a configurer
+
+### Logs
+Pour obtenir les logs du service DNS, plusieurs solutions existe
+* La commande `sudo docker logs NomduContainer` permet d'avoir un apercu des erreur au lancement du container
+* Le fichier `var/lib/bind/bind.log` contient tous les logs
+* Le fichier `var/log/syslog` contient un résumé de tout les messages
+* Le fichier `var/log/faillog` informe sur les échecs de connexion
+
+## Erreurs fréquentes
+* Fautes de frappes ou d'inattention.
+* Dans le fichier de zone: oublier le "." a la fin de l1-5.ephec-ti.be.
+* Mauvaise configuration de l'option `allow-query` et `listen-on`.
+* Dans le dockerfile, copie des fichiers de configuration aux mauvais endroit.
+
