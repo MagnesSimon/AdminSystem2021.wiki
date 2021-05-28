@@ -16,7 +16,7 @@ Ajouter les dépôts Docker:
 
 Mettre à jour les informations du dépôt: `sudo apt update`
 
-Installer DOcker:
+Installer Docker:
 `sudo apt install docker-ce`
 
 ### Mise à jours package
