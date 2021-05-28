@@ -1,5 +1,7 @@
-# Organisation des configurations
+## Arborescence
+![tree-dns](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-dns.PNG)
 
+## Organisation des configurations
 Les fichiers de configuration du service DNS se situe dans le [répertoire /etc](https://github.com/MagnesSimon/AdminSystem2021/tree/main/dns/etc)
 
 * Le fichier [named.conf](https://github.com/MagnesSimon/AdminSystem2021/blob/main/dns/etc/named.conf) est le fichier de configuration principal du serveur DNS. Il nous permet d'ajouter les autres fichier de configuration ci-dessous à la configuration principale.
