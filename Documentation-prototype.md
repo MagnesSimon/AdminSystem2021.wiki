@@ -11,5 +11,6 @@ Pour implémenter un service, nous procédons de la manière suivante.
 * Lorsque la configuration locale est OK, on migre sur le vps
 * On adapte la config en fonction du vps.
 
-## 
+## Déploiement de service.
+* Il faut d'abord construire l'image grâce au 
 
