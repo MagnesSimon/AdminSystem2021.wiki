@@ -17,7 +17,7 @@ Les fichiers de configurations pour dovecot se trouve dans le répertoire /etc/d
 Pour lancer le serveur il nous faut d'abord créer une image d'un Dockerfile contenant l'installation des services dovecot et postfix ainsi que la copie des fichiers de configurations adapté à notre besoin. Nous utiliserons ensuite cette image dans un container.
 
 Pour construire le container:<br>
-`docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest
+`docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest`
 
 Pour lancer le container:<br>
 `docker run -idt --name nomContainer --net=host nomImage:latest`
@@ -56,7 +56,7 @@ Pour mettre à jour dovecot il faudra:
 Stop le service:<br>
 `service dovecot stop`
 
-Télécharger les listes de packages à partir des référentiels:
+Télécharger les listes de packages à partir des référentiels:<br>
 `apt-get update`
 
 Mettre à jour le packages dovecot:<br>
