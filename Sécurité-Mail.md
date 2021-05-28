@@ -1,4 +1,4 @@
-## Risque:
+## Risques:
 * Spam: communication non sollicité principalement par courrier électronique.
 * Phishing: Permet d'obtenir les données d'accès et mots de passe. 
 * Usurpation d'identité à l'envoi ou durant le transit
