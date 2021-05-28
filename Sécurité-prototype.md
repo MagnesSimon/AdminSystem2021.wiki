@@ -1,9 +1,9 @@
 ## Risques:
  
-* Attaque Dos/ attaque par déni de service: attaque informatique ayant pour but de rendre indisponible un service comme par exemple par l'inondation d'un réseau.
-* Brute force: tentative répétée de trouver le mot de passe en testant une à une toutes les combinaisons possibles.
-* Malware: logiciel indésirable installer sur un système sans consentement. Ex: cheval de Troie
-* Man in the Middel: Attaque dans laquelle le pirate s'insère dans une communication entre client et un serveur.
+* Attaque Dos/ attaque par déni de service: attaque informatique ayant pour but de rendre indisponible un service comme par exemple par l'inondation d'un réseau.<br><br>
+* Brute force: tentative répétée de trouver le mot de passe en testant une à une toutes les combinaisons possibles.<br><br>
+* Malware: logiciel indésirable installer sur un système sans consentement. Ex: cheval de Troie.<br><br>
+* Man in the Middel: Attaque dans laquelle le pirate s'insère dans une communication entre client et un serveur.<br><br>
 
 ## Contre mesures:
 * Les développeurs de systèmes de distribution mettent régulièrement des mises à jour de progiciels à disposition principalement pour des raisons de sécurité. Il est donc important de régulièrement faire ces mises à jours. <br><br>
