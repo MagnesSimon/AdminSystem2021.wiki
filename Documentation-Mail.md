@@ -16,53 +16,53 @@ Les fichiers de configurations pour dovecot se trouve dans le répertoire /etc/d
 ### Procédure pour lancer le serveur
 Pour lancer le serveur il nous faut d'abord créer une image d'un Dockerfile contenant l'installation des services dovecot et postfix ainsi que la copie des fichiers de configurations adapté à notre besoin. Nous utiliserons ensuite cette image dans un container.
 
-Pour construire le container:
+Pour construire le container:<br>
 docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest
 
-Pour lancer le container:
+Pour lancer le container:<br>
 docker run -idt --name nomContainer --net=host nomImage:latest
 
 ### Procédure pour modifier le service mail
 Pour modifier la configuration du service mail, il faudra d'abord stop le container et le supprimer. Une fois les modifications faites sur les fichiers de configurations, vous devrez refaire la procédure pour lancer le serveur afin de mettre à jour l'image déjà créée puis relancer un container avec la nouvelle version de l'image.
 
-Pour stop le container:
+Pour stop le container:<br>
 docker stop nomContainer
 
-Pour supprimer le container:
+Pour supprimer le container:<br>
 docker container rm nomContainer
 
-Pour construire le container:
+Pour construire le container:<br>
 docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest
 
-Pour lancer le container:
+Pour lancer le container:<br>
 docker run -idt --name nomContainer --net=host nomImage:latest
 
 ### Mettre à jour postfix
 Pour mettre à jour postfix il faudra:
-Stop le service:
+Stop le service:<br>
 service postfix stop
 
-Télécharger les listes de packages à partir des référentiels:
+Télécharger les listes de packages à partir des référentiels:<br>
 apt-get update
 
-Mettre à jour le packages postfix:
+Mettre à jour le packages postfix:<br>
 apt-get upgrade postfix
 
-Relancer le service:
+Relancer le service:<br>
 service postfix start
 
 ### Mettre à jour dovecot
 Pour mettre à jour dovecot il faudra:
-Stop le service:
+Stop le service:<br>
 service dovecot stop
 
 Télécharger les listes de packages à partir des référentiels:
 apt-get update
 
-Mettre à jour le packages dovecot:
+Mettre à jour le packages dovecot:<br>
 apt-get upgrade dovecot
 
-Relancer le service:
+Relancer le service:<br>
 service dovecot start
 
 ## TroubleShooting
