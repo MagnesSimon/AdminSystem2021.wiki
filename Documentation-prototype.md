@@ -3,11 +3,11 @@
 ### Installation docker 
 
 Mettre à jour votre système:<br>
-sudo apt-get update<br>
-sudo apt-get upgrade<br>
+`sudo apt-get update`<br>
+`sudo apt-get upgrade`<br>
 
 Installer les paquets pré-requis:<br>
-sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common<br>
+`sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common`<br>
 
 Ajouter les dépôts Docker:<br>
 * ajouter la clé GPG: `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`<br>
