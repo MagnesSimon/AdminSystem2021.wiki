@@ -14,7 +14,8 @@ Ajouter les dépôts Docker:<br>
 
 * Ajouter le dépôt: `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`<br>
 
-Mettre à jour les informations du dépôt: `sudo apt update`<br>
+Mettre à jour les informations du dépôt: <br>
+`sudo apt update`<br>
 
 Installer Docker:<br>
 `sudo apt install docker-ce`<br>
