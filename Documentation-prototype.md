@@ -2,7 +2,7 @@
 
 ### Installation docker 
 
-mettre à jour votre système:
+Mettre à jour votre système:
 sudo apt-get update
 sudo apt-get upgrade
 
