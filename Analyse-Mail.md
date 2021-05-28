@@ -43,6 +43,9 @@ Pour ceux-ci nous avons choisit de travailler avec Dovecot car il complète bien
 * [ ] Installation des différents services nécessaires (postfix, dovecot).
 * [ ] Copie des fichiers des configurations créées précédemment afin de remplacer ceux par défaut.
 * [ ] Création des mails employés ainsi que de l'adresse contact@wtX.ephec-ti.be
+* [ ] Les boites mail sont consultable depuis le serveur
+* [ ] Il est possible d'envoyer un mail vers l'extérieur
+* [ ] Il est possible d'envoyer un mail depuis n'importe quelle adresse vers une adresse de l'entreprise
 * [ ] Lancement du container Docker.
 
 ## Sources:
