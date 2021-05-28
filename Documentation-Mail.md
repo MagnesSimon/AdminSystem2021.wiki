@@ -79,3 +79,5 @@ Fichier logs = /var/log/dovecot.log
 
 
 ## Erreur fréquente
+* Fautes de frappes ou d'inattention
+* Dans le Dockerfile, copie des fichiers de configuration aux mauvais endroit.
