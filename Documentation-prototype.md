@@ -2,33 +2,33 @@
 
 ### Installation docker 
 
-Mettre à jour votre système:
-sudo apt-get update
-sudo apt-get upgrade
+Mettre à jour votre système:<br>
+sudo apt-get update<br>
+sudo apt-get upgrade<br>
 
-Installer les paquets pré-requis:
-sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common
+Installer les paquets pré-requis:<br>
+sudo apt-get install  curl apt-transport-https ca-certificates software-properties-common<br>
 
-Ajouter les dépôts Docker:
-* ajouter la clé GPG: `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+Ajouter les dépôts Docker:<br>
+* ajouter la clé GPG: `curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`<br>
 
-* Ajouter le dépôt: `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`
+* Ajouter le dépôt: `sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"`<br>
 
-Mettre à jour les informations du dépôt: `sudo apt update`
+Mettre à jour les informations du dépôt: `sudo apt update`<br>
 
-Installer Docker:
-`sudo apt install docker-ce`
+Installer Docker:<br>
+`sudo apt install docker-ce`<br>
 
 ### Mise à jours package
 
-pour obtenir des informations sur les dernières versions des packages et leurs dépendances:
-`sudo apt-get update`
+pour obtenir des informations sur les dernières versions des packages et leurs dépendances:<br>
+`sudo apt-get update`<br>
 
-Pour voir les paquets pouvent être mis à jours:
-`sudo apt list --upgradable`
+Pour voir les paquets pouvent être mis à jours:<br>
+`sudo apt list --upgradable`<br>
 
-Mettre à jour les packages pouvant l'être:
-`sudo apt-get upgrade`
+Mettre à jour les packages pouvant l'être:<br>
+`sudo apt-get upgrade`<br>
 
 
 ## Déploiement de service.
