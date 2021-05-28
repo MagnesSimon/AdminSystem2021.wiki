@@ -1,6 +1,7 @@
+## Arborescence
+![tree-web](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-web.PNG)
 
-***
-# Organisation des configurations
+## Organisation des configurations
 
 * Composé d'un dossier "www" comportant trois sous-dossiers, b2b, intranet et public qui sont eux composés des fichiers de configuration _index.html_ pour l'affichage de page dans un navigateur web.
 
