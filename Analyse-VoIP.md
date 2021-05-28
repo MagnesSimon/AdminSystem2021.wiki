@@ -36,13 +36,19 @@ La large documentation disponible nous permettra de mettre en place ce service c
 ## Eléments de configuration
 * [ ] Créer le Dockerfile
 * [ ] Installer les différents services nécessaire dans le Dockerfile (Asterisk)
+* [ ] Création d'un plan d'adressage.
+* [ ] Attribuer un identifiants SIP à chaque utilisateur.
 * [ ] Création d'un répertoire contenant les fichiers de configurations, éditing de ces fichiers pour que la configuration corresponde aux besoins.
+* [ ] Etablir des liens entre département pour les communication interne.
+* [ ] Créer une boîte vocale pour les employés.
+* [ ] Diriger les appels externe vers le secrétariat.
 * [ ] Copier les fichier de configuration dans le container docker.
 * [ ] Lancer le container docker.
 
 ## Plan d'adressage
 | Département| Numéro| 
 |---|---| 
+|Boîte vocale|10|
 |Direction|100|
 |Secretriat|200|
 |Service comptable|300|
