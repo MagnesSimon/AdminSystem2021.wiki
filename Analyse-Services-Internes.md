@@ -95,3 +95,20 @@ C'est un logiciel libre7, open source8, développé sous double licence selon qu
 * [x] Ajout de User 
 * [x] ajout de table et de données dans la db
 * [x] Connecter la DB à la page php du site b2b
+
+### Postes utilisateurs
+Nous allons configurer des utilisateurs selon le plan d'adressage suivant:
+| Département | sous réseau |
+| -- | -- |
+| Direction | 172.17.10.0/24 |
+| Administration | 172.17.11.0/24 |
+| Commerciaux | 172.17.12.0/24 |
+| Production | 172.17.13.0/24 |
+
+Les appareils de chaque département possède une ip selon leurs sous réseau. _ex: le pc du directeur aura l'ip 172.17.10.1_
+
+Pour chacun de ces département, il faut:
+* [ ] Créer le poste utilisateur
+* [ ] lui attribuer une adresse IP dans le sous réseau du département
+* [ ] Installer des outils pour les mails
+
