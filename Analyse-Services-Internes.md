@@ -3,6 +3,7 @@ Pour les services internes, nous devons mettre en place:
 * Un serveur DNS pour un SOA interne et un résolveur
 * Un serveur web pour un site intranet
 * Un serveur de base de données qui sera lié à la page php b2b.
+* Des postes utilisateurs
 
 ## Identification et comparaison des solution possible.
 * Pour le dns, les choix et la solution choisie sont disponible [ici ](https://github.com/MagnesSimon/AdminSystem2021/wiki/Analyse-service-DNS)
