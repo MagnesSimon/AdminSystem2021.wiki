@@ -58,6 +58,8 @@ Dans ce fichier, on précise le `serverAdmin`, `serverName` et `documentRoot` qu
 * Fautes de frappes ou d'inattention.
 * Mauvais chemin vers la page HTML ou PHP (documentRoot dans le fichier.conf)
 * oubli de la commande `RUN ln -s /etc/apache2/sites-available/l1-5.ephec-ti.be.conf /etc/apache2/sites-enabled`
-* 
+* Erreur dans la connexion avec la base de données. (mauvais user ou password ou nom de db/ tables)
+* Le ports 80 est déjà utiliser par un autres services (serveur web interne par exemple)
+* Mauvaise configuration d'un firewall qui peut bloquer le port 80.
 
 
