@@ -1,3 +1,5 @@
+[Vidéo démo](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/admin2021-demo-secu-int-SimonM.mkv)
+
 ## Risques et contre mesure sur le DNS interne et le web interne
 ### Risques
 * Denial of Services (DoS): attaque consistant à surcharger un serveur afin de rendre les services indisponible aux utilisateurs légitimes.
@@ -20,4 +22,10 @@
   * superviser la saisie automatique des applications
   * s’assurer de la protection complète du serveur
   * renforcer les bases de données et utiliser des codes sûrs
+
+## Contre mesures mise en place:
+
+* Le port de la base de donnée à été changé. (3316)
+* Un firewall à été installé (ufw) et les ports nécessaire sont ouvert.
+* Un certificat auto-signé est ajouté au serveur web interne mais l'accès au site intranet en https ne fonctionne pas (le navigateur ne fait pas confiance au certificat). 
  
