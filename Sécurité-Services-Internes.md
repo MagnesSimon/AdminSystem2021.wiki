@@ -1,5 +1,13 @@
-L'analyse de sécurité du serveur intranet est similaire à [la sécurité du serveur web](https://github.com/MagnesSimon/AdminSystem2021/wiki/S%C3%A9curit%C3%A9-Web)<br>
-L'analyse de sécurité su SOA interne est similaire à [la sécurité su SOA externe](https://github.com/MagnesSimon/AdminSystem2021/wiki/S%C3%A9curit%C3%A9-DNS)
+## Risques et contre mesure sur le DNS interne et le web interne
+### Risques
+* Denial of Services (DoS): attaque consistant à surcharger un serveur afin de rendre les services indisponible aux utilisateurs légitimes.
+* Distributed Denial of Service (DDoS): attaque d'un grand nombre d'adresses IP différentes afin de surcharger un serveur et de le rendre inutilisable.
+* DNS cache poisoning: un pirate créé une réponse malicieuse à une requête DNS qui pointe vers un site malicieux dans le but de voler les identifiants de l'utilisateur. Le danger de cette attaque est que la réponse malicieuse du pirate peut être enregistrée dans le serveur DNS et propagée comme du poison à travers d'autres serveurs DNS car les serveurs communiquent entres eux.
+
+### Contres mesures
+* Installer un fail2ban fonctionnera très bien dans le cas d'une attaque DoS pourrait fonctionner moins bien contre une attaque DDoS dépendant de l'ampleur de celle-ci. (Mis en place dans la sécurisation du prototype)
+* Ne permettre que les sous-réseaux connus de l'entreprise à effectuer des requêtes, ainsi toutes requêtes d'une IP inconnue sera abandonnée.
+* Installer DNSSEC, il permet de signer la zone DNS afin de garantir son authenticité. Il permet d'éviter le man-in-the-middle car le canal est encrypté de bout en bout. Le client peut vérifier l'authenticité de la réponse DNS en la comparant avec la clé du serveur.
 
 ## Risques et contre mesure sur la base de données
 ### Abus de privilèges:
