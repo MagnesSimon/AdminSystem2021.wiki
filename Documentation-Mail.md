@@ -96,7 +96,10 @@ Pour supprimer le container:<br>
 `docker container rm nomContainer`
 
 Ajouter l'adresse mail dans le fichier virtual:<br>
-nano /
+`nano /cheminVersVirtual/virtual`
+
+Relancer le container du mail:<br>
+`Suivre l'étape lancement de container`
 
 ## TroubleShooting
 
