@@ -88,6 +88,16 @@ _Modifier les fichiers de configurations:<br>_
 _Recréer le container avec les nouvelles modifications<br>_
 `Procédure lancement de serveur`
 
+## Ajouter une adresse dans le virtual
+Pour stop le container:<br>
+`docker stop nomContainer`
+
+Pour supprimer le container:<br>
+`docker container rm nomContainer`
+
+Ajouter l'adresse mail dans le fichier virtual:<br>
+nano /
+
 ## TroubleShooting
 
 Que ce soit pour postfix ou dovecot, un fichier reprenant la totalité des logs existe pour chacun des deux services.<br>
