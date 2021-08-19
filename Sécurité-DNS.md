@@ -29,12 +29,12 @@ Dans le but de se protéger de plusieurs problèmes de sécurité liés au proto
  >  `dnssec-validation yes;`<br>
   > `dnssec-lookaside auto;`
 
-**3. A présent nous allons devoir générer une paire de clé privé/public "Key Signing Key" et une nouvelle paire privé/public "Zone Signing Key".<br>**
-   **Pour cela il suffit de taper les commandes suivantes directement dans le container /etc/bind/.<br>**
+**3. A présent nous allons devoir générer une paire de clé privé/public "Key Signing Key" et une nouvelle paire privé/public "Zone Signing Key".
+   Pour cela il suffit de taper les commandes suivantes directement dans le container /etc/bind/.<br>**
  > `dnssec-keygen -a RSASHA256 -b 2048 -f KSK l1-5.ephec-ti.be`
  > `dnssec-keygen -a RSASHA256 -b 1024 l1-1.ephec-ti.be`
 
-**4. Maintenant les deux paires privé/public créés, nous allons copier le nom des deux .key et les insérer comme ceci dans le bas de notre fichier de zone (pour nous db.l1-5.ephec-ti.be)<br>**
+**4. Maintenant les deux paires privé/public créés, nous allons copier le nom des deux .key et les insérer comme ci-dessous dans le bas de notre fichier de zone (pour nous db.l1-5.ephec-ti.be)<br>**
 
 > `$INCLUDE Kl1-5.ephec-ti.be.+007+00810.key`
 > `$INCLUDE Kl1-5.ephec-ti.be.+007+58100.key`
