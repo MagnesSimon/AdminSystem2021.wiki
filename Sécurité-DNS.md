@@ -17,14 +17,39 @@ Les attaques par amplification DNS en sont un exemple parfait. Les attaquants ut
 Une autre façon de lutter contre les attaques DDoS consiste à héberger notre architecture sur plusieurs serveurs. De cette façon, si un serveur devient surchargé, un autre serveur sera toujours disponible. Si l’attaque est faible, les adresses IP d’envoi du trafic peuvent être bloquées. En outre, une augmentation de la bande passante du serveur peut lui permettre d’absorber une attaque.
 
 ## Les sécurités mises en place et configuration
-Pour empêcher le transfert de zone avec bind, nous avons ajouté la commande suivante dans le fichier named.conf.options
 
-**commande**
+Dans le but de se protéger de plusieurs problèmes de sécurité liés au protocole DNS, nous avons mis en place DNSsec ainsi que la désactivation du transfert de zone. <br><br>
+**1. Pour empêcher le transfert de zone avec bind, nous avons ajouté la commande suivante dans le fichier named.conf.options**
 
-Dans ce même fichier nous allons ajouter ces trois lignes afin d'activer DNSsec.
+  > `allow-transfer { none; };`
 
- `dnssec-enable yes;
- dnssec-validation yes;
- dnssec-lookaside auto;`
+**2. Dans ce même fichier nous allons ajouter ces trois lignes afin d'activer DNSsec.**
 
-A présent nous allons devoir générer une paire de clé privé/public "Key Signing Key" et une nouvelle paire privé/public "Zone Signing Key"
+  > `dnssec-enable yes;`<br>
+ >  `dnssec-validation yes;`<br>
+  > `dnssec-lookaside auto;`
+
+**3. A présent nous allons devoir générer une paire de clé privé/public "Key Signing Key" et une nouvelle paire privé/public "Zone Signing Key".<br>**
+   **Pour cela il suffit de taper les commandes suivantes directement dans le container /etc/bind/.<br>**
+ > `dnssec-keygen -a RSASHA256 -b 2048 -f KSK l1-5.ephec-ti.be`
+ > `dnssec-keygen -a RSASHA256 -b 1024 l1-1.ephec-ti.be`
+
+**4. Maintenant les deux paires privé/public créés, nous allons copier le nom des deux .key et les insérer comme ceci dans le bas de notre fichier de zone (pour nous db.l1-5.ephec-ti.be)<br>**
+
+> `$INCLUDE Kl1-5.ephec-ti.be.+007+00810.key`
+> `$INCLUDE Kl1-5.ephec-ti.be.+007+58100.key`
+
+**5. Tout est en place, nous pouvons donc créer la copie signée de notre fichier de zone pour ensuite aller la déclarer à la place de l'ancienne dans notre zone.<br>**
+* Exécuter la commande suivante en remplaçant ce qu'il faut pour générer la copie signée:<br>
+> `dnssec-signzone -t -g -A -3 $(head -c 1000 /dev/urandom | sha1sum | cut -b 1-16) -N INCREMENT -k KSK -o "nom de domaine" -t "nom du fichier de zone" "ZSK.key"`<br>
+* Dans le named.conf.local, ajouté signed à la suite de votre fichier de zone pour que cela corresponde au nom du fichier signé.<br>
+> `zone "l1-1.ephec-ti.be" IN {`
+>    `type master;`
+>    `//file "l1-1.ephec-ti.be";`
+>    `file "l1-1.ephec-ti.be.signed";`
+> `}`<br>
+
+**6. Tout devrait être opérationnel. Faite un restart de votre bind ou de votre container puis tester avec la commande dig ou un mxtool. Voici deux exemples.<br>**
+
+**photo**
+**photo** 
