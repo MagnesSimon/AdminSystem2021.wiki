@@ -103,5 +103,8 @@ Fichier logs = /var/log/dovecot.log
 
 ## Erreur fréquente
 * Fautes de frappes ou d'inattention
-* Blocage des envoies SMTP par certains fournisseurs d'accès (Proximus)
-* Dans le Dockerfile, copie des fichiers de configuration aux mauvais endroit.
+Il est fréquent de se tromper ou de faire une faute dans de longues adresses. La majorité du temps, le système vous retournera une erreur mettant en évidence la faute que vous avez faites, ou alors, vous mettra en évidence ce que vous avez écrit et dans ce genre de situation l'erreur vous saute au visage.
+* Blocage des envoies sur le port 25 par les FAI<br>
+Beaucoup de fournisseurs d'accès bloquent ce port afin de limiter un maximum le spam. Différents moyens existent pour contourner ce blocage, le plus fréquent étant le changement du port d'écoute, privilégiant le port 587.
+*Lancement de postfix
+Lors de la création ou du redémarrage du container, vous devez penser à lancer postfix qui ne se fait pas automatiquement. Cela peut provoquer une incapacité à joindre les ports du service. La solution est simple, postfix start.
