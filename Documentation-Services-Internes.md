@@ -37,8 +37,21 @@ Pour la base de données:
 * Dans le fichier mysql.cnf, on peut ajouter, supprimer, modifier une base de données avec la commande CREATE DATABASE, DROP DATABASE ou ALTER DATABASE.
 * Dans le fichier mysql.cnf, on peut ajouter, supprimer, modifier une table avec la commande CREATE TABLE, DROP TABLE ou ALTER TABLE.
 
+### Ajouter et supprimer un nouveau post User<br>
+Pour Ajouter un nouveau post utilisateur il vous suffit de créer un nouveau container et de lui attribuer un ip correspondante au réseau (Voir schéma) voici la commande:<br>
+`sudo docker run -idt --name postdirection --net=test --ip=172.19.18.2 postdirection:latest`
+
+Vous devrez adapter l'ip et le nom du container en fonction de ceux déjà créés. Pour voir toutes les infos sur le réseau (ex: Les ips déjà données):<br>
+`sudo docker network inspect test`
+
+Dans les cas ou voudriez supprimer un utilisateur, il suffit de supprimer le bon containers:<br>
+`sudo docker stop containers`
+`sudo dokcer rm containers`
+
+Si vous voulez avoir la liste des containers tournants:<br>
+`sudo docker ps -a`
 ## Troubleshooting
-* Les logs de SOA interne sont visible dans le fichier `/var/lib/bind/bind.log`
+* Les logs du SOA interne et du résolveur sont visible dans le fichier `/var/lib/bind/bind.log`
 * Les logs du serveur web sont disponible dans le fichier `/var/log/apache2/access.log`
 * Les logs de la base de données sont disponible dans le fichier `/var/log/mysql`
 * Les logs de php sont disponible dans le fichier `/var/log/php`
