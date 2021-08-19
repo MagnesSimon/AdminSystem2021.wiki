@@ -1,13 +1,15 @@
 ## Arborescence
 ### Intranet
-![tree-web](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-web.PNG)
+![tree-web](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20webINT.JPG)
 ### SOA interne
-![tree-dns](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-dns.PNG)
+![tree-dns](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20dnsInt.JPG)
 ### Base de données
 ![tree-db](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-db.PNG)
+### Résolveur
+![Résolveur](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20resolveur.JPG)
 
 ### Organisation des configurations
-Les configurations du SOA interne se trouvent dans le dossier `/dns/interne`.<br>
+Les configurations du SOA interne se trouvent dans le dossier `/dns/interne`. Le résolveur lui se trouve dans un dossier séparé afin de pouvoir facilement faire la distinction entre les deux configurations.<br>
 Ce dossier est organisé de la même manière que le dossier [/dns/externe](https://github.com/MagnesSimon/AdminSystem2021/wiki/Documentation-DNS)<br>
 
 Les configuration de l'intranet se trouvent dans le dossier `/web`. <br>
@@ -60,7 +62,9 @@ Si vous voulez avoir la liste des containers tournants:<br>
 * Les erreurs fréquentes sur le SOA interne sont les mêmes que pour le [SOA externe](https://github.com/MagnesSimon/AdminSystem2021/wiki/Documentation-DNS)
 * Les erreurs fréquentes sur l'intranet sont les mêmes que pour le [serveur web](https://github.com/MagnesSimon/AdminSystem2021/wiki/Documentation-WEB)
 
- ### Pour la base de données
-* Fautes de frappes ou d'inattentions
+* Erreur dans l'encodage des ips pour les postes utilisateurs
+Il suffit alors de supprimer le container créé par erreur et en refaire un avec cette fois les informations correctes.
+* Dans le cas ou un post utilisateur n'arriverait pas à joindre le résolveur
+Il faut regarder dans le fichier /etc/resolv.conf du poste posant problème, si l'adresse du serveur devant être joint est bien reprit.
 * Connexion à la base de données renvoie une erreur à cause d'un mauvais mot de passe, nom de base de données, user, ...
-* Erreur dans les requêtes SQL.
+Dans ce genre de cas il faut aller vérifier si les informations se trouvant dans la communication (page php pour notre site) sont correctes.
