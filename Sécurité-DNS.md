@@ -51,5 +51,5 @@ Dans le but de se protéger de plusieurs problèmes de sécurité liés au proto
 
 **6. Tout devrait être opérationnel. Faite un restart de votre bind ou de votre container puis tester avec la commande dig ou un mxtool. Voici deux exemples.<br>**
 
-**photo**
-**photo** 
+![commande](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/S%C3%A9cuDnsExt%20commandedig.JPG)
+![mxTools](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/S%C3%A9cuDnsExt%20mxtools.JPG) 
