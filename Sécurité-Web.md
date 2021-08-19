@@ -1,14 +1,14 @@
 ## Risques:
 * Attaque DDoS (Distributed Denial of Service attack
-> > Perturbation des connexions entre deux machines
-> > Obstruction d'un service
-> > Bombardement d'envoi d'information
+  Perturbation des connexions entre deux machines
+  Obstruction d'un service
+  Bombardement d'envoi d'information
 
 * Man-in-the-Middle
-> > Interception des communications entre une personne A et une personne B par une personne ne faisant pas partie de l'échange.
+  Interception des communications entre une personne A et une personne B par une personne ne faisant pas partie de l'échange.
 
 * Injection SQL
-> > technique visant à endommager un site internet et/obtenir des informations d'une base de données
+  technique visant à endommager un site internet et/obtenir des informations d'une base de données
 
 ## Contre mesures possible:
 * **HTTPS:** La communication entre le client Web et le serveur Web est chiffrée. Ceci afin d’empêcher qu’un tiers non autorisé « écoute » la communication<br>
@@ -18,11 +18,12 @@ Le serveur Web est authentifié par le fait qu’en tout début de communication
 * requêtes préparées (paramètres d'une requête SQL interprètées indépendamment de la requête elle même)
 
 ## Contre mesures appliquées.
-* **Https**
-> > Nous avons mis en place des certificas pour nos sites web grâce à certbot. Les packages sont déjà présent sur les services linux. Une fois que votre service mail est RUN, il vous suffit de rentrer dans le container et de lancer deux commandes.<br>
-`sudo apt install certbot python3-certbot-apache` Vous permet d'installer les compléments nécessaire au bon fonctionnement de certbot pour vos serveurs apaches.
+* **Https**<br>
+ Nous avons mis en place des certificas pour nos sites web grâce à certbot. Les packages sont déjà présent sur les services linux. Une fois que votre service mail est RUN, il vous suffit de rentrer dans le container et de lancer deux commandes.<br>
+`sudo apt install certbot python3-certbot-apache`<br>
+ Vous permet d'installer les compléments nécessaire au bon fonctionnement de certbot pour vos serveurs apaches.
 
 La deuxième est seulement pour lancer certbot `sudo certbot --apache`. Au lancement vous devrez donner une adresse mail de contact et si vos serveurs web sont bien configuré certbot détectera vos sites et s'occupera de la génération des clés.
 
-* **Requêtes préparées**
+* **Requêtes préparées**<br>
 Il s'agit simplement d'adapter vos requêtes sql à un styles de codage en fonction des librairies que vous avez choisis. Je crois qu'il l'expliquera bien mieux que moi. [Lien](https://www.journaldunet.fr/web-tech/developpement/1202885-comment-eviter-une-injection-sql-en-php/)
