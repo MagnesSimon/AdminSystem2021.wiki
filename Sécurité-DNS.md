@@ -16,5 +16,15 @@ Les attaques par amplification DNS en sont un exemple parfait. Les attaquants ut
 * **Solution:** Certains pare-feu peuvent être configurés pour reconnaître et arrêter les attaques DDoS au fur et à mesure qu’elles se produisent en supprimant des paquets artificiels essayant d’inonder les systèmes sur le réseau.<br>
 Une autre façon de lutter contre les attaques DDoS consiste à héberger notre architecture sur plusieurs serveurs. De cette façon, si un serveur devient surchargé, un autre serveur sera toujours disponible. Si l’attaque est faible, les adresses IP d’envoi du trafic peuvent être bloquées. En outre, une augmentation de la bande passante du serveur peut lui permettre d’absorber une attaque.
 
-## Implémentation DNSSec
-*A faire*
+## Les sécurités mises en place et configuration
+Pour empêcher le transfert de zone avec bind, nous avons ajouté la commande suivante dans le fichier named.conf.options
+
+**commande**
+
+Dans ce même fichier nous allons ajouter ces trois lignes afin d'activer DNSsec.
+
+ `dnssec-enable yes;
+ dnssec-validation yes;
+ dnssec-lookaside auto;`
+
+A présent nous allons devoir générer une paire de clé privé/public "Key Signing Key" et une nouvelle paire privé/public "Zone Signing Key"
