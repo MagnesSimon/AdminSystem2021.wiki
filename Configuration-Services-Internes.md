@@ -4,11 +4,11 @@ La configuration du site web intranet est similaire à la configuration du site 
 
 
 ## SOA interne:
-La configuration du SOA interne est similaire à la configuration du SOA externe à la différence qu'il faut définir une access-list "ip_interne" reprenant les utilisateurs autorisé à faire des requêtes sur le SOA interne. Grâce à l'option `allow-query {ip_interne}`, on peut autoriser les requêtes venant uniquement de l'access-list. <br>
+La configuration du SOA interne est similaire à la configuration du SOA externe à la différence qu'il faut définir une access-list "ip_interne" reprenant les utilisateurs autorisé à faire des requêtes sur le SOA interne. Grâce à l'option `allow-query {ip_interne}`, on peut autoriser les requêtes venant uniquement de l'access-list. Le Dockerfile permettant le lancement du service se trouve à la même hauteur que le fichier le named.conf. Nous avons regrouper tout les fichiers de zones au même endroit afin de pouvoir tous les copiers en même temps au même endroit lors de la création du service.<br>
 ![DnsInt](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20dnsInt.JPG)
 
 ## Résolveur
-Nous avons en plus du Dockerfile permettant le lancement du service, un fichier named.conf contenant la configuration du résolveur donnant sur le SOA interne.<br>
+Nous avons en plus du Dockerfile permettant le lancement du service, un fichier named.conf contenant la configuration du résolveur donnant sur le SOA interne. Les deux fichiers se trouvent au même niveau afin de faciliter l'accès du Dockerfile au named.conf et éviter les erreurs inutiles.<br>
 ![résolveur](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20resolveur.JPG)
 
 ## Base de données:
