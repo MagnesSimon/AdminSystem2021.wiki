@@ -17,10 +17,10 @@ Les fichiers de configurations pour dovecot se trouve dans le répertoire /etc/d
 Pour lancer le serveur il nous faut d'abord créer une image d'un Dockerfile contenant l'installation des services dovecot et postfix ainsi que la copie des fichiers de configurations adapté à notre besoin. Nous utiliserons ensuite cette image dans un container.
 
 Pour construire le container:<br>
-`docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest`
+`docker build -t nomImage:latest ./`
 
 Pour lancer le container:<br>
-`docker run -idt --name nomContainer --net=host nomImage:latest`
+`sudo docker run -itd --name=nomContainer -h containerHostName -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 nomImage:latest`
 
 ### Procédure pour modifier le service mail
 Pour modifier la configuration du service mail, il faudra d'abord stop le container et le supprimer. Une fois les modifications faites sur les fichiers de configurations, vous devrez refaire la procédure pour lancer le serveur afin de mettre à jour l'image déjà créée puis relancer un container avec la nouvelle version de l'image.
@@ -32,10 +32,10 @@ Pour supprimer le container:<br>
 `docker container rm nomContainer`
 
 Pour construire le container:<br>
-`docker build -t nomImage:latest ./Chemin/Dockerfile/ ou Docker build -t nomImage:latest`
+`docker build -t nomImage:latest ./`
 
 Pour lancer le container:<br>
-`docker run -idt --name nomContainer --net=host nomImage:latest`
+`sudo docker run -itd --name=nomContainer -h containerHostName -p 25:25 -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 nomImage:latest`
 
 ### Mettre à jour postfix
 Pour mettre à jour postfix il faudra:
@@ -64,6 +64,29 @@ Mettre à jour le packages dovecot:<br>
 
 Relancer le service:<br>
 `service dovecot start`
+
+## Modifier un fichier du service mail
+
+**Soit modifier les fichiers dans le container<br>**
+_Pour rentrer dans le container:<br>_
+`docker exec -ti nomContainer bash`
+
+_Modifier les fichiers de configurations:<br>_
+`nano /CheminFichier/nomDuFichier`
+
+_Sortir du container:<br>_
+`exit`
+
+_Relancer le container pour prendre en compte les modifications demandant un redémarrage:<br>_
+`docker restart nomContainer`
+
+**Soit modifier les fichiers sur le vps<br>**
+
+_Modifier les fichiers de configurations:<br>_
+`nano /CheminFichier/nomDuFichier`
+
+_Recréer le container avec les nouvelles modifications<br>_
+`Procédure lancement de serveur`
 
 ## TroubleShooting
 
