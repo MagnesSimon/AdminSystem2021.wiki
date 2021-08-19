@@ -12,8 +12,7 @@ Nous avons en plus du Dockerfile permettant le lancement du service, un fichier 
 ![résolveur](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20resolveur.JPG)
 
 ## Base de données:
-Pour la configuration de la base de données, on créer une base de données avec un mot de passe, on ajoute des utilisateurs avec mots de passe.<br>
-grâce au code suivant, on peux injecter une tables et des données dans ces tables.<br>
+Le Dockerfile permettant le lancement de la DB, a accès un dossier contenant les fichiers de configurations permettant la création du service.<br>
 ![db](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-db.PNG)
 
 ## Poste Utilisateur
