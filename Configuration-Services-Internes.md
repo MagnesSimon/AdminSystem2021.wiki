@@ -12,7 +12,7 @@ Nous avons en plus du Dockerfile permettant le lancement du service, un fichier 
 ![résolveur](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree%20resolveur.JPG)
 
 ## Base de données:
-Le Dockerfile permettant le lancement de la DB, a accès un dossier contenant les fichiers de configurations permettant la création du service.<br>
+Le Dockerfile permettant le lancement de la DB, a accès à un dossier contenant les fichiers de configuration permettant la création du service.<br>
 ![db](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/tree-db.PNG)
 
 ## Poste Utilisateur
