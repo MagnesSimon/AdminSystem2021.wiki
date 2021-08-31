@@ -49,5 +49,5 @@ le second est un utilisateur spécial n'ayant pour droit que le Select et l'inse
  Nous avons mis en place des requêtes préparées afin de nous protéger des injectionsSql. Comme expliqué précédemment, nous allons donc faire en sorte que 
  les paramètres des requêtes envoyées à la base de données soient traités indépendamment afin d'éviter l'ajout d'un éventuel `drop table` ou autres. Tout 
  cela est fait dans le code du fichier php du site cherchant l'accès à la DB.<br><br>
-![injection](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/Contre-mesure-injection.JPG)
+![injection](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/Contre-mesure-injection.JPG)
 
