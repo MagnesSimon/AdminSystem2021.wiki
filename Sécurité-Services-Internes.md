@@ -29,4 +29,14 @@
 * Le port de la base de donnée à été changé. (3316)
 * Un firewall à été installé (ufw) et les ports nécessaire sont ouvert.
 * Un certificat auto-signé est ajouté au serveur web interne mais l'accès au site intranet en https ne fonctionne pas (le navigateur ne fait pas confiance au certificat). 
- 
+
+## Configuration des contre mesures:
+### Firewall
+* installer le firewall ufw:
+  * apt-get install ufw
+* Activer le firewall
+  * ufw enable
+* Ouvrir les ports nécessaire au bon fonctionnement du service
+  * ufw allow 80 
+  * ufw allow 443
+  * ufw allow 3316 (port utilisé pour la base de données)
