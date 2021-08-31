@@ -59,12 +59,26 @@ Si vous voulez avoir la liste des containers tournants:<br>
 * Les logs de php sont disponible dans le fichier `/var/log/php`
 
 ## Erreurs fréquentes
-* Les erreurs fréquentes sur le SOA interne sont les mêmes que pour le [SOA externe](https://github.com/MagnesSimon/AdminSystem2021/wiki/Documentation-DNS)
-* Les erreurs fréquentes sur l'intranet sont les mêmes que pour le [serveur web](https://github.com/MagnesSimon/AdminSystem2021/wiki/Documentation-WEB)
+* **Dans le cas ou un post utilisateur n'arrive pas à joindre le dns de la zone interne.**<br><br>
+Par exemple si le retour de `ping portail.woodytoys.intranet`:<br>
+`ping: portail.woodytoys.intranet: Name or service not known`<br><br>
+Cela est du au fait qu'il n'arrive pas à trouver le résolveur de la zone et donc n'arrive pas à trouver 'portail.woodytoys.intranet'.<br>
+Il faut alors regarder dans le fichier /etc/resolv.conf du poste utilisateur, ayant ce problème, si l'adresse du serveur devant être joint est bien reprit. Vous devriez normalement trouver dans ce fichier quelque chose comme ça:<br>
+`nameserver 172.19.20.4`<br><br>
+Si ce n'est pas le cas, faite un copier coller de cette ligne dans le fichier resolv.conf. 
 
-* Erreur dans l'encodage des ips pour les postes utilisateurs
-Il suffit alors de supprimer le container créé par erreur et en refaire un avec cette fois les informations correctes.
-* Dans le cas ou un post utilisateur n'arriverait pas à joindre le résolveur
-Il faut regarder dans le fichier /etc/resolv.conf du poste posant problème, si l'adresse du serveur devant être joint est bien reprit.
-* Connexion à la base de données renvoie une erreur à cause d'un mauvais mot de passe, nom de base de données, user, ...
-Dans ce genre de cas il faut aller vérifier si les informations se trouvant dans la communication (page php pour notre site) sont correctes.
+* **Impossible d'accéder aux services internes.**<br><br>
+Si il vous est impossible de joindre les différents services internes de l'entreprise et que votre resolv.conf est bien configuré. Essayez de faire un ping vers l'adresse d'un de vos services. Dans le cas ou le ping tourne dans le vide et que l'ensemble des packets envoyés sont perdus, il se peut que vous ayez mal encodé l'ip du postutilisateur lors de sa création.<br><br>
+Dans le vps, taper la commande suivante pour vérifier si l'ip du postutilisateur est correcte:<br>
+`sudo docker network inspect postutilisateur`<br><br>
+Si elle n'est pas correcte, il suffit alors de supprimer le container créé par erreur:<br>
+`sudo docker stop postuser`<br>
+`sudo docker rm postuser `<br><br>
+Et d'en refaire un avec cette fois les informations correctes en utilisant bien cette commande, en remplacant "ippost" par la bonne ip:<br>
+`sudo docker run -idt --name postuser --net=test --ip=ippost postuser:latest`
+
+* **Connexion refused lors d'un accès à la base de données.**<br><br>
+Lors ce que vous essayez de joindre la base de données via le site web de l'entreprise par exemple, il se peut que vous tombiez sur un code d'erreur `connexion refused` ou équivalent. Cela vient du fait que vous n'avez pas le droit d'accéder à la DB.<br><br>
+Si vous n'avez pas les droits d'accès à la DB via le site, vous devez alors regarder dans le code php du site, si les informations  de connexion user à la DB sont correctes. Vous devriez avoir quelque chose comme ça:<br>  
+`$db= mysqli_connect('ipdb:3316','user','mdp','dbwoody') or die('Erreur de connection!');`<br><br>
+Corriger les informations qui ne seraient pas bonnes.
