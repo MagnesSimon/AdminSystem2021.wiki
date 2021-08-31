@@ -36,5 +36,16 @@ toutes injections impossibles.
 `sudo apt install certbot python3-certbot-apache`<br><br>
  Vous permet d'installer les compléments nécessaires au bon fonctionnement de certbot pour vos serveurs apaches. La deuxième est seulement pour lancer certbot <br><br>`sudo certbot --apache`<br><br> Au lancement vous devrez donner une adresse mail de contact et si vos serveurs web sont bien configurés certbot détectera vos sites et s'occupera de la génération des clés.
 
-* **Requêtes préparées**<br>
+* **Base de données**<br>
+Afin de protéger notre base de données, nous avons créé deux utilisateurs. Le premier étant l'utilisateur admin ayant la totalité des droits sur la DB, 
+le second est un utilisateur spécial n'ayant pour droit que le Select et l'insert sur la DB. <br>
+> `CREATE USER admin IDENTIFIED WITH mysql_native_password BY 'Password';`<br>
+> `GRANT ALL PRIVILEGES ON dbwoody.* TO 'admin'@'%';`<br>
+> `CREATE USER site IDENTIFIED WITH mysql_native_password BY 'PasswordSite';`<br>
+> `GRANT SELECT ON dbwoody TO 'site '@'%';`<br>
+> `GRANT INSERT ON dbwoody TO 'site '@'%';`<br><br>
+Le second user sera utilisé par le site afin de limiter les possibilités d'actions.<br><br>
+
+Nous avons mis en place des requêtes préparées afin de nous protéger des injectionsSql. Comme expliqué précédemment, nous allons donc faire en sorte que les paramètres des requêtes envoyées à la base de données soient traités indépendamment afin d'éviter l'ajout d'un éventuel `drop table` ou autres. Tout cela est fait dans le code du fichier php du site cherchant l'accès à la DB.<br>
+![injectionsql](https://github.com/MagnesSimon/AdminSystem2021/blob/main/image/Contre-mesure-injection.JPG)
 
