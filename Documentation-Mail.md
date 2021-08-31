@@ -115,9 +115,17 @@ Fichier logs = /var/log/dovecot.log
 
 
 ## Erreur fréquente
-* Fautes de frappes ou d'inattention<br>
-Il est fréquent de se tromper ou de faire une faute dans de longues adresses. La majorité du temps, le système vous retournera une erreur mettant en évidence la faute que vous avez faite, ou alors, vous mettra en évidence ce que vous avez écrit et dans ce genre de situation l'erreur vous saute au visage.<br>
-* Blocage des envoie sur le port 25 par les FAI<br>
-Beaucoup de fournisseurs d'accès bloquent ce port afin de limiter un maximum le spam. Différents moyens existent pour contourner ce blocage, le plus fréquent étant le changement du port d'écoute, privilégiant le port 587.<br>
-* Lancement de postfix <br>
-Lors de la création ou du redémarrage du container, vous devez penser à lancer postfix qui ne se fait pas automatiquement. Cela peut provoquer une incapacité à joindre les ports du service. La solution est simple, postfix start.
+* Mailq indique `connect to alt2.gmail-smtp-in.l.google.com[2404:6800:4003:c01::1a]:25: Network is unreachable` <br><br>
+ Ce genre d'erreur peut apparaitre lorsque vous essayez d'envoyer un mail depuis un ordinateur via le port 25 d'un serveur mail. Le problème vient d'un 
+blocage prévu par les fournisseurs d'accès internet (FAI) pour empêcher l'émission de spam via les connexions ADSL de leurs client. Un moyen de contourner l'erreur, serait de passer par le serveur mail par défaut du FAI, le second est celui le plus fréquemment utilisé dans notre situation. Il consiste à se connecter via le port 587 pour smtp ou via le port 465 pour smtps. 587 étant un port par défaut pour smtp, il faut seulement faire en sorte qu'il écoute.<br><br>
+ Pour cela, lors de la création du container mail, il est important de spécifier les ports à écouté. Voici la commande:<br>
+ `sudo docker run -itd --name=mail -h l1-5.ephec-ti.be -p 587:587 -p 465:465 -p 110:110 -p 995:995 -p 143:143 -p 993:993 mail:latest`<br><br>
+**Attention :** Les ports supplémentaires sont ceux par défauts pour imap et pop
+
+* Dans le cas ou il vous est impossible de vous connecter à postfix, lors d'un telnet sur le port 587 par exemple "`telnet: Unable to connect to remote host: Connection refused`", que la commande `echo "text" | mail -s "text" addresse@mail.com` ne retourne aucune ereur et que dans la mailq il est indiqué "`postqueue: fatal: Queue report unavailable - mail system is down`"<br><br>
+Il est possible que cela soit à cause du fait que postfix ne soit pas start. Il se peut que postfix ne se lance pas lors de la création du container, on peut le vérifier par:<br>
+`sudo postfix status`<br><br>
+Si le retour de cette commande correspond à:<br>
+`postfix/postfix-script: the Postfix mail system is not running`<br><br>
+Alors en effet postfix n'est pas en marche. Il vous suffit de faire la commande suivante afin de le lancer:<br>
+`sudo postfix start`
