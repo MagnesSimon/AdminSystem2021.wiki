@@ -3,13 +3,14 @@
 ## Risques et contre mesure sur le DNS interne et le web interne
 ### Risques
 * Denial of Services (DoS): attaque consistant à surcharger un serveur afin de rendre les services indisponible aux utilisateurs légitimes.
-* Distributed Denial of Service (DDoS): attaque d'un grand nombre d'adresses IP différentes afin de surcharger un serveur et de le rendre inutilisable.
 * DNS cache poisoning: un pirate créé une réponse malicieuse à une requête DNS qui pointe vers un site malicieux dans le but de voler les identifiants de l'utilisateur. Le danger de cette attaque est que la réponse malicieuse du pirate peut être enregistrée dans le serveur DNS et propagée comme du poison à travers d'autres serveurs DNS car les serveurs communiquent entres eux.
+* Page web en http et non https: Sans la présence de HTTPS, toutes les données que que l'on entre sur notre site (nom d’utilisateur, mot de passe, données bancaire ou tout autre information requise dans un formulaire) seront envoyées en format de texte brute et seront, par conséquent, vulnérables aux interceptions comme les attaque Man In The Middle. 
 
 ### Contres mesures
 * Installer un fail2ban fonctionnera très bien dans le cas d'une attaque DoS pourrait fonctionner moins bien contre une attaque DDoS dépendant de l'ampleur de celle-ci. (Mis en place dans la sécurisation du prototype)
 * Ne permettre que les sous-réseaux connus de l'entreprise à effectuer des requêtes, ainsi toutes requêtes d'une IP inconnue sera abandonnée.
 * Installer DNSSEC, il permet de signer la zone DNS afin de garantir son authenticité. Il permet d'éviter le man-in-the-middle car le canal est encrypté de bout en bout. Le client peut vérifier l'authenticité de la réponse DNS en la comparant avec la clé du serveur.
+* Mettre en place HTTPS: En installant un certificat SSL sur notre serveur web, cela permet l'authentification du serveur auquel on se connecte grâce au protocole TLS ainsi que le chiffrement des données échangées
 
 ## Risques et contre mesure sur la base de données
 ### Abus de privilèges:
