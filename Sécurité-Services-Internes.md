@@ -41,3 +41,6 @@
   * ufw allow 443
   * ufw allow 3316 (port utilisé pour la base de données)
 * Voir les instructions indiquée à ufw
+  * ufw status verbose
+
+![ufwverbose](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/ufwstatusverbose.PNG)
