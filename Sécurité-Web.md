@@ -13,9 +13,22 @@
 ## Contre mesures possible:
 * **HTTPS:** La communication entre le client Web et le serveur Web est chiffrée. Ceci afin d’empêcher qu’un tiers non autorisé « écoute » la communication<br>
 Le serveur Web est authentifié par le fait qu’en tout début de communication, un certificat est envoyé au client Web pour attester de la crédibilité du domaine. Cette mesure contribue à combattre les tromperies résultant de faux sites Web. 
-* Installation de firewall
-* Faire des back-up réguliers
-* requêtes préparées (paramètres d'une requête SQL interprètées indépendamment de la requête elle-même)
+* **Installation de firewall**
+* **Faire des back-up réguliers**
+* **requêtes préparées**<br>
+Les requêtes préparées permettent de se défendre contre les injectionsSQL.
+Lorsque nous effectuons une requête simple avec certaines librairies
+MySQL (ex: MySQLI), les données sont directement interprétées et envoyées
+à la DB. Par exemple:<br>
+`mysql_query(SELECT FROM salaries WHERE prenom = . $prenom)`;<br><br>
+Malheureusement, dans ce genre de configuration, il est possible de faire
+d'ajouter du code compromettant l'intégrité de la DB.
+Par exemple:<br>
+`$prenom = 'Jean';DELETE FROM salaries`<br>
+`mysql_query(SELECT FROM salaries WHERE prenom = . $prenom)`;<br><br>
+Pour se protéger de ça, il est possible de faire des requêtes dites préparées 
+permettant de gérer les paramètres d'une requête indépendamment de celle-ci, rendant
+toutes injections impossibles.
 
 ## Contre mesures appliquées.
 * **Https**<br>
@@ -24,4 +37,4 @@ Le serveur Web est authentifié par le fait qu’en tout début de communication
  Vous permet d'installer les compléments nécessaires au bon fonctionnement de certbot pour vos serveurs apaches. La deuxième est seulement pour lancer certbot <br><br>`sudo certbot --apache`<br><br> Au lancement vous devrez donner une adresse mail de contact et si vos serveurs web sont bien configurés certbot détectera vos sites et s'occupera de la génération des clés.
 
 * **Requêtes préparées**<br>
-Il s'agit simplement d'adapter vos requêtes sql à un style de codage en fonction des librairies que vous avez choisi. Je crois qu'il l'expliquera bien mieux que moi. [Lien](https://www.journaldunet.fr/web-tech/developpement/1202885-comment-eviter-une-injection-sql-en-php/)
+
