@@ -40,3 +40,4 @@
   * ufw allow 80 
   * ufw allow 443
   * ufw allow 3316 (port utilisé pour la base de données)
+* Voir les instructions indiquée à ufw
