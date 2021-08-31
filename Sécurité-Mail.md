@@ -14,3 +14,25 @@
 * Domain-based Message Authentication, Reporting & Conformance (DMARC) : un enregistrement DNS qui indique publiquement que votre serveur mail supporte SPF et DKIM.
 
 * SMTPS (Simple Mail Transfer Protocol Secure) est une méthode de sécurisation du protocole SMTP à l' aide de la sécurité de la couche de transport . Il est destiné à assurer l' authentification des partenaires de communication, ainsi que l'intégrité et la confidentialité des données . SMTPS n'est pas un protocole propriétaire ni une extension de SMTP. C'est un moyen de sécuriser SMTP au niveau de la couche de transport , en enveloppant SMTP dans TLS. Conceptuellement, cela ressemble à la façon dont HTTPS encapsule HTTP dans TLS. Cela signifie que le client et le serveur parlent SMTP normal au niveau de la couche application , mais la connexion est sécurisée par SSL ou TLS . Cela se produit lorsque la connexion TCP est établie, avant que des données de messagerie n'aient été échangées. Étant donné que l'utilisation ou non de SSL ou de TLS n'est pas explicitement négociée par les pairs, les services qui parlent SMTPS sont généralement accessibles sur un port dédié qui leur est propre.
+
+
+## Contre mesure mise en place:
+### Chiffrements des mails
+* pour que les mails soient envoyés chiffrés nous avons installer un certificat SSL grâce à certbot.
+![Mail chiffré](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/unknown.png)
+
+### Installation de SPF et DKIM 
+En suivant [Ce lien](https://www.installerunserveur.com/configurer-spf-et-dkim):
+* nous avons ajouter un ressources record SPF
+* nous avons installer OpenDKIM
+  * spécifier les hôtes de confiance dans le fichier "/etc/opendkim/TrustedHosts"
+  * Créer un keyTable avec le fichier "/etc/opendkim/KeyTable"
+    * mail._domainkey.l1-5.ephec-ti.be l1-5.ephec-ti.be:mail:/etc/opendkim/keys/l1-5.ephec-ti.be/mail.private
+  * Générez une clé publique et nous l'avons ajouter à la suite du RR SPF dans le serveur bind9.
+
+
+* Edit du fichier l1-5.ephec-ti.be.conf dans le serveur DNS
+![spfDKIM](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/spf-dkim.PNG)
+
+* Arborescence de DKIM
+![tree ](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/treeOpenDKIM.PNG)
