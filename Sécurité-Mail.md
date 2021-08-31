@@ -31,8 +31,8 @@ En suivant [Ce lien](https://www.installerunserveur.com/configurer-spf-et-dkim):
   * Générez une clé publique et nous l'avons ajouter à la suite du RR SPF dans le serveur bind9.
 
 
-* Edit du fichier l1-5.ephec-ti.be.conf dans le serveur DNS
+* Edit du fichier l1-5.ephec-ti.be.conf dans le serveur DNS <br>
 ![spfDKIM](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/spf-dkim.PNG)
-
-* Arborescence de DKIM
+ 
+* Arborescence de DKIM <br>
 ![tree ](https://github.com/MagnesSimon/AdminSystem2021/blob/main/video/treeOpenDKIM.PNG)
