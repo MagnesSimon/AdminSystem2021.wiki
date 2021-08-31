@@ -55,11 +55,29 @@ Dans ce fichier, on précise le `serverAdmin`, `serverName` et `documentRoot` qu
 * le fichier `/var/log/apache2/access.log` contient les logs d'apache2
 
 ## Erreur Fréquentes
-* Fautes de frappes ou d'inattention.
-* Mauvais chemin vers la page HTML ou PHP (documentRoot dans le fichier.conf)
-* oubli de la commande `RUN ln -s /etc/apache2/sites-available/l1-5.ephec-ti.be.conf /etc/apache2/sites-enabled`
-* Erreur dans la connexion avec la base de données. (mauvais user ou password ou nom de db/ tables)
-* Le ports 80 est déjà utiliser par un autres services (serveur web interne par exemple)
-* Mauvaise configuration d'un firewall qui peut bloquer le port 80.
+* Site non activé: 
+  * Google affichera une page d'erreur 404. <br>
+    * Exécuter la commande "a2ensite monsite.conf". <br>
+    * Si le site étais déjà actif, la commande si dessus renvoi un message indiquant "monsite already enabled". Cela signifie que l'erreur est lié à autre chose.
+
+* ports bloqué ou déjà utilisé:
+  * Le service refusera de se lancer
+  * La commande "netstat -a" permet d'afficher toutes les connexions TCP actives et les ports TCP et UDP en écoute.
+    * Pour libérer un port utilisé par un autre processus, il faut exécuter la commande "kill n°port". Cela arrêtera la processus actif sur le port voulu, et permettra de réallouer ce port pour un autre processus.
+
+* Port 80 bloqué par le firewall ufw:
+  * Le service refusera de se lancer et le port censé être ouvert par défaut sera bloqué.
+  * Une tentative de connexion au port 80 avec cURL affichera un message d'erreur indiquant que la connexion est refusée.
+  * La commande "netstat -ntlp | grep LISTEN" servant à afficher les ports ouvert n'affiche pas le port 80.
+    * SOLUTION: La commande "Sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT" permet de dire au firewall ufw d'ouvrir le port 80 et d'accepter le trafic sur ce port.
+
+* Erreur de configuration sur les "virtualhost":
+  * Le service refusera de se lancer.
+  * Les logs du service indiqueront qu'il y a une erreur (erreur de syntaxe ou fichier introuvable).
+    * Vérifier que le "ServerName" est correct.
+    * Vérifier que le répertoire indiqué comme "DocumentRoot" contient bien les page html et/ou php du site.
+    * Pour les erreur de syntaxe, il s'agit souvent d'un oubli de ')' ou '}'.
+
+ 
 
 
